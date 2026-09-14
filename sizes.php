@@ -161,7 +161,7 @@ function get_recordings($order_by, $order_direction): array
 		' LEFT JOIN channel ON recorded.chanid = channel.chanid'.
 		' LEFT JOIN recordedmarkup bookmark  ON recorded.chanid = bookmark.chanid  AND recorded.starttime = bookmark.starttime  AND bookmark.type  = 2'.
 		' LEFT JOIN recordedmarkup framerate ON recorded.chanid = framerate.chanid AND recorded.starttime = framerate.starttime AND framerate.type = 32'.
-		' GROUP by recorded.title, recorded.recgroup, bookmark, framerate'.
+		' GROUP by recorded.title, recorded.recgroup'.
 		' ORDER BY recorded.recgroup, '.mysqli_real_escape_string($mysql, $order).';');
 	$recordings = array();
 	while ($recording = mysqli_fetch_assoc($result))
