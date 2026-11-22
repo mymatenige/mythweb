@@ -47,7 +47,7 @@
 
 # Connect to the database
     END { $dbh->disconnect() if ($dbh); }
-    our $dbh = DBI->connect("dbi:mysql:database=$ENV{'db_name'}:host=$ENV{'db_server'}",
+    our $dbh = DBI->connect("dbi:MariaDB:database=$ENV{'db_name'}:host=$ENV{'db_server'}",
                             $ENV{'db_login'},
                             $ENV{'db_password'});
     unless ($dbh) {
