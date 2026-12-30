@@ -9,6 +9,29 @@
  *
  **/
 
+/**
+ * Star ratings: program.stars is stored as a fraction from 0 to 1.
+ * The names below use MythWeb's default 4-star scale (max_stars):
+ *
+ *   stars out of 4 = program.stars * 4
+ *
+ *   program.stars   Stars
+ *   0               unrated
+ *   0.25            1
+ *   0.375           1.5
+ *   0.5             2
+ *   0.625           2.5
+ *   0.75            3
+ *   0.875           3.5
+ *   1               4
+ *
+ * The filters use limits between these steps, to avoid comparing
+ * floating point values for equality:
+ *
+ *   stars > 0.8      3.5 stars or more
+ *   stars < 0.5625   2 stars or less (add stars > 0 to skip unrated)
+ **/
+
 $Canned_Searches = array(
 
     t('New Titles, Premieres')                              // See proglist.cpp
@@ -33,10 +56,10 @@ $Canned_Searches = array(
         => 'category_type="movie" AND program.stars > 0.8',
 
     t('Movies, 3&frac12; Stars or more (HD)')
-        => 'category_type="movie" AND program.stars > 0.64 AND hdtv & 1', // i.e. > than 3*
+        => 'category_type="movie" AND program.stars > 0.8 AND hdtv & 1',
 
     t('Movies, 3&frac12; Stars or more (HD) - Filtered')
-        => 'category_type="movie" AND program.stars > 0.64 AND hdtv & 1' // i.e. > than 3*
+        => 'category_type="movie" AND program.stars > 0.8 AND hdtv & 1'
          . ' AND program.airdate >= YEAR(NOW()) - 50'
          . ' AND program.category != "Animated"'
          . ' AND program.category != "Children"'
